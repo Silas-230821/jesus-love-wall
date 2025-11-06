@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+// 导入 Link 组件，用于客户端导航
+import Link from 'next/link'; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,24 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        
+        {/* ********** 全局导航栏 (Header) ********** */}
+        <header className="bg-blue-600 p-4 text-white">
+          <nav className="flex space-x-4 max-w-3xl mx-auto">
+            {/* 链接到首页 */}
+            <Link href="/" className="hover:underline text-lg font-bold">
+              首页
+            </Link>
+            {/* 链接到 First Post 页面 */}
+            <Link href="/posts/first-post" className="hover:underline text-lg">
+              First Post 页面
+            </Link>
+          </nav>
+        </header>
+        {/* ****************************************** */}
+        
+        {/* children 代表当前页面的内容 (page.tsx) */}
+        {children} 
       </body>
     </html>
   );
