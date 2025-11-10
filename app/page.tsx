@@ -1,4 +1,5 @@
 // app/page.tsx (主页)
+import Link from 'next/link';
 
 export const metadata = {
   title: '主页 - 我爱耶稣',
@@ -34,24 +35,24 @@ export default function Home() {
         {/* 按钮区 */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
           {/* 我要表白 → 跳转到写信页面 */}
-          <a
+          <Link
             href="/write"
-            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-500 
-                       text-white font-semibold text-lg shadow-lg hover:scale-105 hover:shadow-xl 
+            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-500
+                       text-white font-semibold text-lg shadow-lg hover:scale-105 hover:shadow-xl
                        transition-transform duration-300"
           >
             我要表白
-          </a>
+          </Link>
 
           {/* 查看见证 → 跳转到信件列表 */}
-          <a
+          <Link
             href="/posts"
-            className="px-8 py-4 rounded-2xl border-2 border-pink-300 
-                       text-pink-600 font-semibold text-lg hover:bg-pink-100 
+            className="px-8 py-4 rounded-2xl border-2 border-pink-300
+                       text-pink-600 font-semibold text-lg hover:bg-pink-100
                        transition-colors duration-300"
           >
             查看见证
-          </a>
+          </Link>
         </div>
 
       </div>
